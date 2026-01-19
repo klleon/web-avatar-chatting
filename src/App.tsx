@@ -1,33 +1,38 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const { KlleonChat } = window
+  useEffect(() => {
+    const init = async () => {
+      KlleonChat.onStatusEvent((status) => {
+        if (status === "VIDEO_CAN_PLAY") {
+          console.log("아바타 영상 재생 준비 완료!")
+        }
+      })
+
+      KlleonChat.onChatEvent((chatData) => {
+        console.log("SDK Chat Event: ", chatData)
+      })
+
+      await KlleonChat.init({
+        sdk_key: import.meta.env.VITE_SDK_KEY,
+        avatar_id: import.meta.env.VITE_AVATAR_ID,
+        mode: import.meta.env.VITE_MODE
+      })
+    }
+    init();
+  }, [])
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <avatar-container
+        style={{ flex: 1, width: 800, height:1080 }}
+        class=""
+      ></avatar-container>
     </>
   )
 }
