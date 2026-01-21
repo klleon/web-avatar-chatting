@@ -1,39 +1,45 @@
-import { useEffect, useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Subtitle } from './component/Subtitle'
+import { ButtonContainer, MicButton, MicCancelButton, SendButton, SpeechCancelButton } from './component'
+import useAvatar from './hooks/useAvatar'
+import { useEffect } from 'react'
 
 function App() {
-  const [count, setCount] = useState(0)
-  const { KlleonChat } = window
-  useEffect(() => {
-    const init = async () => {
-      KlleonChat.onStatusEvent((status) => {
-        if (status === "VIDEO_CAN_PLAY") {
-          console.log("아바타 영상 재생 준비 완료!")
-        }
-      })
 
-      KlleonChat.onChatEvent((chatData) => {
-        console.log("SDK Chat Event: ", chatData)
-      })
-
-      await KlleonChat.init({
-        sdk_key: import.meta.env.VITE_SDK_KEY,
-        avatar_id: import.meta.env.VITE_AVATAR_ID,
-        mode: import.meta.env.VITE_MODE
-      })
-    }
-    init();
-  }, [])
+  const {
+    startMic,
+    EndMic,
+    CancelMic,
+    stopSpeech,
+    subtitle,
+    isSubtitleOn,
+    speechState,
+    isAvatarLoaded
+  } = useAvatar()
+//  const { KlleonChat } = window
+//     useEffect(() => {
+//         const init = async () => {
+//             await KlleonChat.init({
+//                 sdk_key: import.meta.env.VITE_SDK_KEY,
+//                 avatar_id: import.meta.env.VITE_AVATAR_ID,
+//                 mode: import.meta.env.VITE_MODE
+//             })
+//         }
+//         init();
+//     }, [])
 
   return (
-    <>
+     <div className=' flex'>
       <avatar-container
-        style={{ flex: 1, width: 800, height:1080 }}
-        class=""
+        style={{ flex: 1, height: "100vh" }}
       ></avatar-container>
-    </>
+      {isSubtitleOn && <Subtitle>{subtitle}</Subtitle>}
+      <ButtonContainer>
+        <MicButton onClick={startMic} disabled={speechState !== "SpeechReady"} />
+        <SendButton onClick={EndMic} disabled={speechState !== "SpeechInput"} />
+        <MicCancelButton onClick={CancelMic} disabled={speechState !== "SpeechInput"} />
+        <SpeechCancelButton onClick={stopSpeech} disabled={speechState !== "AvatarSpeech"} />
+      </ButtonContainer>
+    </div>
   )
 }
 

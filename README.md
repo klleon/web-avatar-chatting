@@ -27,6 +27,30 @@
 - vite
 - typescript
 
+# 주요 파일 구조
+```
+web-chatting/
+├── src/
+│   ├── component/          # UI 컴포넌트
+│   │   ├── Button.tsx           # 녹음 버튼 컴포넌트
+│   │   ├── ButtonContainer.tsx  # 버튼 레이아웃 컨테이너
+│   │   ├── Subtitle.tsx         # 자막 표시 컴포넌트
+│   │   └── index.ts            # 컴포넌트 export
+│   ├── hooks/              # Custom Hooks
+│   │   └── useAvatar.ts        # 아바타 관련 로직 훅
+│   ├── types/              # TypeScript 타입 정의
+│   │   └── KlleonSDK.d.ts      # Klleon SDK 타입 선언
+│   ├── assets/             # 정적 리소스
+│   ├── App.tsx             # 메인 애플리케이션 컴포넌트
+│   ├── main.tsx            # 애플리케이션 진입점
+│   └── index.css           # 글로벌 스타일
+├── public/                 # 정적 파일
+├── index.html              # HTML 템플릿
+├── vite.config.ts          # Vite 설정
+├── tsconfig.json           # TypeScript 설정
+└── package.json            # 프로젝트 의존성
+```
+
 # 피드백 목적
 - 이것이 좋은 코드인가?
   - 협업이 가능한가?
@@ -36,6 +60,3 @@
 - 구현의 완성도가 높은가?
   - 얼마나 잘 구현했는가?
   - 빠트린 부분은 없는가?
-
-# 의문사항들
-- index.ts로 진입점이 있는 폴더들과 없는 폴더들의 차이점.
