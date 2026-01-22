@@ -1,2 +1,2 @@
-export { MicButton, SendButton, MicCancelButton, SpeechCancelButton } from "./Button";
-export { ButtonContainer } from './ButtonContainer'
+export { IconButton } from "./Button";
+export { Subtitle } from "./Subtitle"

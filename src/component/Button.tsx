@@ -1,20 +1,49 @@
-import {Mic, MicOff, Send, MessageCircleOff ,type LucideIcon, } from "lucide-react"
-import { useState, type ComponentProps } from "react"
+import { Mic, MicOff, Send, MessageCircleOff, Bug } from "lucide-react"
+import { memo, type ComponentProps } from "react"
 import styled from "styled-components"
 
+type buttonType = "micStart" | "micSend" | "micCancel" | "speechCancel" | undefined
+
 interface IconButtonProps extends ComponentProps<'button'> {
-    icon: LucideIcon;
     size?: number;
+    micType?: buttonType;
 }
 
 
-const IconButton = ({icon: Icon, size = 20, ...props}:IconButtonProps) => {
-    return (
-        <StyledButton {...props}>
-            <Icon size = {size}/>
-        </StyledButton>
-    )
-}
+export const IconButton = memo(({ size = 20, micType, ...props }: IconButtonProps) => {
+    switch (micType) {
+        case "micStart":
+            return (
+                <StyledButton {...props}>
+                    <Mic size={size} />
+                </StyledButton>
+            )
+        case "micSend":
+            return (
+                <StyledButton {...props}>
+                    <Send size={size} />
+                </StyledButton>
+            )
+        case "micCancel":
+            return (
+                <StyledButton {...props}>
+                    <MicOff size={size} />
+                </StyledButton>
+            )
+        case "speechCancel":
+            return (
+                <StyledButton {...props}>
+                    <MessageCircleOff size={size} />
+                </StyledButton>
+            )
+        default:
+            return (
+                <StyledButton {...props}>
+                    <Bug size={size} />
+                </StyledButton>
+            )
+    }
+})
 // 버튼은 4종류다. 
 // 음성 입력 시작 버튼, 음성 입력 전달 버튼, 음성 입력 취소 버튼, 응답 정지 버튼.
 
@@ -38,20 +67,3 @@ const StyledButton = styled.button`
     cursor: not-allowed;
   }
 `
-type ButtonProps = Omit<IconButtonProps, 'icon'>;
-
-export const MicButton = (props: ButtonProps) => (
-    <IconButton icon={Mic} {...props}/>
-)
-
-export const SendButton = (props: ButtonProps) => (
-    <IconButton icon={Send} {...props}/>
-)
-
-export const MicCancelButton = (props: ButtonProps) => (
-    <IconButton icon={MicOff} {...props}/>
-)
-
-export const SpeechCancelButton = (props: ButtonProps) => (
-    <IconButton icon={MessageCircleOff} {...props}/>
-)

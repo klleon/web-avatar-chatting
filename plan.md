@@ -118,8 +118,6 @@ G --> A
 
 ```
 src/
-├── contexts/
-│   └── [Context 파일 목록]
 ├── components/
 │   └── [컴포넌트 폴더 구조]
 ├── layouts/

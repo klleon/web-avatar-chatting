@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import type { ChatData } from "../types/KlleonSDK";
 
 type SpeechState = "SpeechReady" | "SpeechInput" | "AvatarSpeech";
@@ -13,22 +13,29 @@ const useAvatar = () => {
     const [isAvatarLoaded, setIsAvatarLoaded] = useState<boolean>(false)
     //마이크 함수
 
-    const startMic = () => {
-        window.KlleonChat.startStt()
-        setSpeechState("SpeechInput")
-    }
-    const EndMic = () => {
-        window.KlleonChat.endStt()
-        setSpeechState("AvatarSpeech")
-    }
-    const CancelMic = () => {
-        window.KlleonChat.cancelStt()
-        setSpeechState("SpeechReady")
-    }
-    const stopSpeech = () => {
-        window.KlleonChat.stopSpeech()
-        setSpeechState("SpeechInput")
-    }
+    const AvatarHandler = useMemo(() => ({
+        startMic: () => {
+            window.KlleonChat.startStt()
+            setSpeechState("SpeechInput")
+        },
+        endMic: () => {
+            window.KlleonChat.endStt()
+            setSpeechState("AvatarSpeech")
+        },
+        cancelMic: () => {
+            window.KlleonChat.cancelStt()
+            setSpeechState("SpeechReady")
+        },
+        stopSpeech: () => {
+            window.KlleonChat.stopSpeech()
+            setSpeechState("SpeechInput")
+        },
+
+        isMicStartable: (speechState == "SpeechReady"),
+        isMicSendable: (speechState == "SpeechInput"),
+        isSpeeching: (speechState == "AvatarSpeech")
+    }), [])
+    
     const updateSubtitle = (chat: ChatData) => {
         setSubtitle(chat.message)
         setIsSubtitleOn(chat.message != null)
@@ -66,10 +73,7 @@ const useAvatar = () => {
     }, [])
 
     return {
-        startMic,
-        EndMic,
-        CancelMic,
-        stopSpeech,
+        AvatarHandler,
         subtitle,
         isSubtitleOn,
         speechState,

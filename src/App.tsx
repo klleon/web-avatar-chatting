@@ -1,31 +1,16 @@
-import { Subtitle } from './component/Subtitle'
-import { ButtonContainer, MicButton, MicCancelButton, SendButton, SpeechCancelButton } from './component'
+import { Subtitle } from './component'
+import { IconButton } from './component'
 import useAvatar from './hooks/useAvatar'
-import { useEffect } from 'react'
+import styled from "styled-components";
 
 function App() {
 
   const {
-    startMic,
-    EndMic,
-    CancelMic,
-    stopSpeech,
+    AvatarHandler,
     subtitle,
     isSubtitleOn,
-    speechState,
     isAvatarLoaded
   } = useAvatar()
-//  const { KlleonChat } = window
-//     useEffect(() => {
-//         const init = async () => {
-//             await KlleonChat.init({
-//                 sdk_key: import.meta.env.VITE_SDK_KEY,
-//                 avatar_id: import.meta.env.VITE_AVATAR_ID,
-//                 mode: import.meta.env.VITE_MODE
-//             })
-//         }
-//         init();
-//     }, [])
 
   return (
      <div className=' flex'>
@@ -33,14 +18,24 @@ function App() {
         style={{ flex: 1, height: "100vh" }}
       ></avatar-container>
       {isSubtitleOn && <Subtitle>{subtitle}</Subtitle>}
-      <ButtonContainer>
-        <MicButton onClick={startMic} disabled={speechState !== "SpeechReady"} />
-        <SendButton onClick={EndMic} disabled={speechState !== "SpeechInput"} />
-        <MicCancelButton onClick={CancelMic} disabled={speechState !== "SpeechInput"} />
-        <SpeechCancelButton onClick={stopSpeech} disabled={speechState !== "AvatarSpeech"} />
-      </ButtonContainer>
+      {isAvatarLoaded && <ButtonContainer>
+        <IconButton micType='micStart' onClick={AvatarHandler.startMic} disabled={!AvatarHandler.isMicStartable} />
+        <IconButton micType='micSend' onClick={AvatarHandler.endMic} disabled={!AvatarHandler.isMicSendable} />
+        <IconButton micType='micCancel' onClick={AvatarHandler.cancelMic} disabled={!AvatarHandler.isMicSendable} />
+        <IconButton micType='speechCancel' onClick={AvatarHandler.stopSpeech} disabled={!AvatarHandler.isSpeeching} />
+      </ButtonContainer>}
     </div>
   )
 }
+
+export const ButtonContainer = styled.div`
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
 
 export default App
