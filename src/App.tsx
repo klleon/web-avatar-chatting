@@ -1,6 +1,7 @@
 import { IconButton } from './component'
 import useAvatar from './hooks/useAvatar'
 import styled from "styled-components";
+import { Modal } from './component/Modal';
 
 function App() {
 
@@ -14,6 +15,9 @@ function App() {
 
   return (
      <div className=' flex'>
+      <Modal isOpen={!isAvatarLoaded}>
+        <p className='bg-white text-black'>로딩중입니다...</p>
+      </Modal>
       <avatar-container
         style={{ flex: 1, height: "100vh" }}
       ></avatar-container>
