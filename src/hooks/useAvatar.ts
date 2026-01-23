@@ -31,11 +31,16 @@ const useAvatar = () => {
             setSpeechState("SpeechInput")
         },
 
-        isMicStartable: (speechState == "SpeechReady"),
-        isMicSendable: (speechState == "SpeechInput"),
-        isSpeeching: (speechState == "AvatarSpeech")
+
     }), [])
-    
+    const chatStateHandler = useMemo(() => (
+        {
+            isMicStartable: (speechState == "SpeechReady"),
+            isMicSendable: (speechState == "SpeechInput"),
+            isSpeeching: (speechState == "AvatarSpeech")
+        }
+    ), [speechState])
+
     const updateSubtitle = (chat: ChatData) => {
         setSubtitle(chat.message)
         setIsSubtitleOn(chat.message != null)
@@ -74,6 +79,7 @@ const useAvatar = () => {
 
     return {
         AvatarHandler,
+        chatStateHandler,
         subtitle,
         isSubtitleOn,
         speechState,
