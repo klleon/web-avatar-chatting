@@ -71,7 +71,7 @@ const useAvatar = () => {
             await KlleonChat.init({
                 sdk_key: import.meta.env.VITE_SDK_KEY,
                 avatar_id: import.meta.env.VITE_AVATAR_ID,
-                mode: import.meta.env.VITE_MODE
+                // mode: import.meta.env.VITE_MODE
             })
         }
         init();
