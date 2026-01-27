@@ -1,35 +1,54 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { IconButton } from './component'
+import useAvatar from './hooks/useAvatar'
+import styled from "styled-components";
+import { Modal } from './component/Modal';
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const {
+    AvatarHandler,
+    chatStateHandler,
+    subtitle,
+    isSubtitleOn,
+    isAvatarLoaded
+  } = useAvatar()
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+     <div className=' flex'>
+      <Modal isOpen={!isAvatarLoaded}>
+        <p className='bg-white text-black'>로딩중입니다...</p>
+      </Modal>
+      <avatar-container
+        style={{ flex: 1, height: "100vh" }}
+      ></avatar-container>
+      {isSubtitleOn ? <Subtitle>{subtitle}</Subtitle> : null}
+      {isAvatarLoaded? <ButtonContainer>
+        <IconButton micType='micStart' onClick={AvatarHandler.startMic} disabled={!chatStateHandler.isMicStartable} />
+        <IconButton micType='micSend' onClick={AvatarHandler.endMic} disabled={!chatStateHandler.isMicSendable} />
+        <IconButton micType='micCancel' onClick={AvatarHandler.cancelMic} disabled={!chatStateHandler.isMicSendable} />
+        <IconButton micType='speechCancel' onClick={AvatarHandler.stopSpeech} disabled={!chatStateHandler.isSpeeching} />
+      </ButtonContainer> : null}
+    </div>
   )
 }
+
+const ButtonContainer = styled.div`
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+const Subtitle = styled.div`
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0,0,0,0.75);
+    color: #ffffff;
+    padding: 10px;
+`
 
 export default App
